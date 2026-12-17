@@ -80,5 +80,5 @@ jobs:
         run: |
           ./.sonar/scanner/dotnet-sonarscanner begin /k:"EntityFramework.Exceptions" /o:"giorgi" /d:sonar.token="${{ secrets.SONAR_TOKEN }}" /d:sonar.cs.opencover.reportsPaths=TestResults/coverage.opencover.*.xml /d:sonar.host.url="https://sonarcloud.io"
           dotnet build
-          dotnet test --configuration Release --verbosity normal --report-github -p:BuildType=Full --filter-not-class "EntityFramework.Exceptions.Tests.OracleTests" --coverlet --coverlet-output-format opencover --coverlet-does-not-return-attribute DoesNotReturnAttribute --coverlet-include "[EntityFrameworkCore.Exceptions.*]*" --coverlet-include "[DbExceptionClassifier.*]*" --coverlet-exclude "[*]EntityFramework.Exceptions.Common.*Exception" --results-directory TestResults
+          dotnet test --configuration Release --verbosity normal --report-github -p:BuildType=Full --coverlet --coverlet-output-format opencover --coverlet-does-not-return-attribute DoesNotReturnAttribute --coverlet-include "[EntityFrameworkCore.Exceptions.*]*" --coverlet-include "[DbExceptionClassifier.*]*" --coverlet-exclude "[*]EntityFramework.Exceptions.Common.*Exception" --results-directory TestResults
           ./.sonar/scanner/dotnet-sonarscanner end /d:sonar.token="${{ secrets.SONAR_TOKEN }}"

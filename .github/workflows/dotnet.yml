@@ -26,10 +26,8 @@ jobs:
     - name: Build
       run: dotnet build --no-restore
     - name: Test
-      # Oracle.EntityFrameworkCore has no release for EF Core 11 yet
       run: >-
         dotnet test --no-build --verbosity normal --report-github
-        --filter-not-class "EntityFramework.Exceptions.Tests.OracleTests"
         --coverlet --coverlet-output-format lcov
         --coverlet-include "[EntityFrameworkCore.Exceptions.*]*" --coverlet-include "[DbExceptionClassifier.*]*"
         --coverlet-exclude "[*]EntityFramework.Exceptions.Common.*Exception"
